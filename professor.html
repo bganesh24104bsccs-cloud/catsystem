@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Dashboard – Aegis College Portal</title>
+  <meta name="description" content="View and grade student submissions, manage assignments in the Aegis College portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="professor.css" />
+</head>
+<body>
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar__brand">
+      <svg class="sidebar__brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+      </svg>
+      <span class="sidebar__brand-name">Aegis College</span>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Professor navigation">
+      <a href="#" class="nav-item" data-section="dashboard">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="submissions">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>
+        Submissions
+      </a>
+      <a href="#" class="nav-item" data-section="assignments">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+        Assignments
+      </a>
+      <a href="#" class="nav-item" data-section="courses">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/></svg>
+        Courses
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="prof-card">
+        <div class="prof-card__avatar" id="sidebar-avatar">PS</div>
+        <div class="prof-card__info">
+          <span class="prof-card__name" id="sidebar-name">Dr. Priya Sharma</span>
+          <span class="prof-card__role">Professor · CS Dept.</span>
+        </div>
+      </div>
+      <a href="#" class="logout-link" id="logout-btn">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/></svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ────────────────────────────────────────────────── -->
+  <div class="main-wrapper">
+
+    <header class="topbar">
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+      </button>
+      <div class="topbar__breadcrumb" id="topbar-label">Dashboard</div>
+      <div class="topbar__right">
+        <div class="topbar__date" id="topbar-date"></div>
+        <div class="notif-btn">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+          <span class="notif-dot"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══ DASHBOARD ══════════════════════════════════════════════ -->
+    <section id="section-dashboard" class="page-section active">
+      <div class="page-header">
+        <h1 id="welcome-h1">Good Morning, Dr. Sharma 👋</h1>
+        <p class="page-header__sub">Here's your course activity for today.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg></div>
+          <div><div class="stat-num">124</div><div class="stat-label">Total Students</div></div>
+        </div>
+        <div class="stat-card stat-card--amber">
+          <div class="stat-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg></div>
+          <div><div class="stat-num">18</div><div class="stat-label">Pending Reviews</div></div>
+        </div>
+        <div class="stat-card stat-card--green">
+          <div class="stat-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l3-3z" clip-rule="evenodd"/></svg></div>
+          <div><div class="stat-num">74</div><div class="stat-label">Graded</div></div>
+        </div>
+        <div class="stat-card stat-card--purple">
+          <div class="stat-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/></svg></div>
+          <div><div class="stat-num">4</div><div class="stat-label">Courses</div></div>
+        </div>
+      </div>
+
+      <div class="dash-cols">
+        <!-- Submissions needing review -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Pending Reviews</h2>
+            <a href="#" class="card-link" data-nav="submissions">View all</a>
+          </div>
+          <ul class="review-list">
+            <li class="review-item">
+              <div class="review-avatar">RM</div>
+              <div class="review-info">
+                <span class="review-name">Rohan Mehta</span>
+                <span class="review-sub">Data Structures – Lab Report · CS301</span>
+              </div>
+              <span class="review-time">2 hrs ago</span>
+            </li>
+            <li class="review-item">
+              <div class="review-avatar">AS</div>
+              <div class="review-info">
+                <span class="review-name">Ananya Singh</span>
+                <span class="review-sub">Sorting Algorithm Analysis · CS301</span>
+              </div>
+              <span class="review-time">5 hrs ago</span>
+            </li>
+            <li class="review-item">
+              <div class="review-avatar">KP</div>
+              <div class="review-info">
+                <span class="review-name">Karan Patel</span>
+                <span class="review-sub">Data Structures – Lab Report · CS301</span>
+              </div>
+              <span class="review-time">Yesterday</span>
+            </li>
+            <li class="review-item">
+              <div class="review-avatar">NJ</div>
+              <div class="review-info">
+                <span class="review-name">Neha Joshi</span>
+                <span class="review-sub">Complexity Analysis · CS301</span>
+              </div>
+              <span class="review-time">Yesterday</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Course overview -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">My Courses</h2>
+            <a href="#" class="card-link" data-nav="courses">Manage</a>
+          </div>
+          <ul class="course-list">
+            <li class="course-item course-item--blue">
+              <div class="course-code">CS301</div>
+              <div class="course-info">
+                <span class="course-name">Data Structures</span>
+                <span class="course-sub">42 students · 3 assignments active</span>
+              </div>
+              <div class="course-completion">
+                <div class="mini-bar"><div class="mini-bar__fill" style="width:78%"></div></div>
+                <span>78%</span>
+              </div>
+            </li>
+            <li class="course-item course-item--green">
+              <div class="course-code">CS302</div>
+              <div class="course-info">
+                <span class="course-name">Operating Systems</span>
+                <span class="course-sub">38 students · 2 assignments active</span>
+              </div>
+              <div class="course-completion">
+                <div class="mini-bar"><div class="mini-bar__fill" style="width:62%"></div></div>
+                <span>62%</span>
+              </div>
+            </li>
+            <li class="course-item course-item--purple">
+              <div class="course-code">CS401</div>
+              <div class="course-info">
+                <span class="course-name">Algorithm Design</span>
+                <span class="course-sub">30 students · 1 assignment active</span>
+              </div>
+              <div class="course-completion">
+                <div class="mini-bar"><div class="mini-bar__fill" style="width:45%"></div></div>
+                <span>45%</span>
+              </div>
+            </li>
+            <li class="course-item course-item--amber">
+              <div class="course-code">CS402</div>
+              <div class="course-info">
+                <span class="course-name">Compiler Design</span>
+                <span class="course-sub">14 students · 1 assignment active</span>
+              </div>
+              <div class="course-completion">
+                <div class="mini-bar"><div class="mini-bar__fill" style="width:30%"></div></div>
+                <span>30%</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SUBMISSIONS ════════════════════════════════════════════ -->
+    <section id="section-submissions" class="page-section">
+      <div class="page-header">
+        <h1>Student Submissions</h1>
+        <p class="page-header__sub">Review and grade submitted assignments.</p>
+      </div>
+
+      <!-- Grade modal backdrop -->
+      <div id="grade-backdrop" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+        <div class="modal">
+          <div class="modal__header">
+            <h3 class="modal__title">Grade Submission</h3>
+            <button class="modal__close" id="modal-close" aria-label="Close">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+          <div class="modal__body">
+            <div class="modal__student-row">
+              <div class="review-avatar" id="modal-avatar">RM</div>
+              <div>
+                <div class="modal__student-name" id="modal-student"></div>
+                <div class="modal__assignment"   id="modal-assignment"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="grade-marks">Marks Awarded <span class="max-marks" id="modal-max"></span></label>
+              <input id="grade-marks" type="number" class="form-input" min="0" max="100" placeholder="e.g. 85" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="grade-feedback">Feedback to Student</label>
+              <textarea id="grade-feedback" class="form-textarea" rows="3" placeholder="Write your feedback…"></textarea>
+            </div>
+          </div>
+          <div class="modal__footer">
+            <button class="btn-secondary" id="modal-cancel">Cancel</button>
+            <button class="btn-primary" id="modal-save">Save Grade</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="graded">Graded</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="submissions-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Assignment</th>
+              <th>Course</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="submissions-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ ASSIGNMENTS ════════════════════════════════════════════ -->
+    <section id="section-assignments" class="page-section">
+      <div class="page-header">
+        <h1>Manage Assignments</h1>
+        <p class="page-header__sub">Create and manage assignments for your courses.</p>
+      </div>
+
+      <div class="create-assignment-card card">
+        <h3 class="card-title" style="margin-bottom:1.25rem">Create New Assignment</h3>
+        <form id="create-form">
+          <div class="create-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="ca-title">Assignment Title</label>
+              <input id="ca-title" type="text" class="form-input" placeholder="e.g. Binary Tree Lab Report" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ca-course">Course</label>
+              <select id="ca-course" class="form-select">
+                <option value="">-- Select course --</option>
+                <option>CS301 – Data Structures</option>
+                <option>CS302 – Operating Systems</option>
+                <option>CS401 – Algorithm Design</option>
+                <option>CS402 – Compiler Design</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ca-due">Due Date</label>
+              <input id="ca-due" type="date" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ca-marks">Max Marks</label>
+              <input id="ca-marks" type="number" class="form-input" placeholder="100" min="1" max="100" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ca-desc">Description / Instructions</label>
+            <textarea id="ca-desc" class="form-textarea" rows="3" placeholder="Describe what students need to submit…"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:auto;padding:0 2rem;">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+            Create Assignment
+          </button>
+        </form>
+      </div>
+
+      <div class="table-wrap" style="margin-top:1.25rem">
+        <table class="data-table">
+          <thead>
+            <tr><th>Title</th><th>Course</th><th>Due Date</th><th>Submissions</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lab Report – Sorting Algorithms</td><td>CS301</td><td>Jun 18, 2026</td><td>38 / 42</td><td><span class="status-badge status-badge--graded">Closed</span></td></tr>
+            <tr><td>Data Structures – Lab Report</td><td>CS301</td><td>Jun 21, 2026</td><td>22 / 42</td><td><span class="status-badge status-badge--pending">Active</span></td></tr>
+            <tr><td>Process Scheduling Report</td><td>CS302</td><td>Jun 15, 2026</td><td>35 / 38</td><td><span class="status-badge status-badge--graded">Closed</span></td></tr>
+            <tr><td>OS Chapter Summary</td><td>CS302</td><td>Jun 23, 2026</td><td>14 / 38</td><td><span class="status-badge status-badge--pending">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ COURSES ════════════════════════════════════════════════ -->
+    <section id="section-courses" class="page-section">
+      <div class="page-header">
+        <h1>My Courses</h1>
+        <p class="page-header__sub">Overview of all your active courses this semester.</p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card card">
+          <div class="course-card__badge course-card__badge--blue">CS301</div>
+          <h3>Data Structures</h3>
+          <p>Advanced data structures including trees, graphs, heaps, and hash maps with algorithm complexity analysis.</p>
+          <div class="course-card__stats">
+            <span>42 Students</span><span>3 Active Assignments</span><span>Semester 4</span>
+          </div>
+          <div class="course-card__progress">
+            <div class="progress-bar"><div class="progress-bar__fill" style="width:78%"></div></div>
+            <span>78% submitted</span>
+          </div>
+        </div>
+        <div class="course-card card">
+          <div class="course-card__badge course-card__badge--green">CS302</div>
+          <h3>Operating Systems</h3>
+          <p>Process management, memory management, file systems, and concurrency with hands-on kernel exploration.</p>
+          <div class="course-card__stats">
+            <span>38 Students</span><span>2 Active Assignments</span><span>Semester 4</span>
+          </div>
+          <div class="course-card__progress">
+            <div class="progress-bar"><div class="progress-bar__fill" style="width:62%"></div></div>
+            <span>62% submitted</span>
+          </div>
+        </div>
+        <div class="course-card card">
+          <div class="course-card__badge course-card__badge--purple">CS401</div>
+          <h3>Algorithm Design</h3>
+          <p>Dynamic programming, greedy algorithms, divide and conquer, and NP-completeness theory.</p>
+          <div class="course-card__stats">
+            <span>30 Students</span><span>1 Active Assignment</span><span>Semester 6</span>
+          </div>
+          <div class="course-card__progress">
+            <div class="progress-bar"><div class="progress-bar__fill" style="width:45%"></div></div>
+            <span>45% submitted</span>
+          </div>
+        </div>
+        <div class="course-card card">
+          <div class="course-card__badge course-card__badge--amber">CS402</div>
+          <h3>Compiler Design</h3>
+          <p>Lexical analysis, parsing, semantic analysis, code optimization, and code generation phases.</p>
+          <div class="course-card__stats">
+            <span>14 Students</span><span>1 Active Assignment</span><span>Semester 6</span>
+          </div>
+          <div class="course-card__progress">
+            <div class="progress-bar"><div class="progress-bar__fill" style="width:30%"></div></div>
+            <span>30% submitted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /main-wrapper -->
+
+  <script src="professor.js"></script>
+</body>
+</html>
