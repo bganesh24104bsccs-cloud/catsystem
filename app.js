@@ -3,8 +3,10 @@
 //  Handles: role tabs, form validation, demo fill, card swap, toasts
 // ================================================================
 
-// ─── Mock user database ─────────────────────────────────────────
-const USERS = [
+// ─── Mock user database initialized from localStorage ───────────
+const USER_STORAGE_KEY = 'cat_users';
+
+const DEFAULT_USERS = [
   {
     email: 'student@college.edu',
     password: 'student123',
@@ -24,6 +26,15 @@ const USERS = [
     name: 'Alok Verma',
   },
 ];
+
+function getUsers() {
+  const stored = localStorage.getItem(USER_STORAGE_KEY);
+  if (!stored) {
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(DEFAULT_USERS));
+    return DEFAULT_USERS;
+  }
+  return JSON.parse(stored);
+}
 
 // Demo credentials keyed by role
 const DEMO = {
@@ -160,7 +171,7 @@ loginForm.addEventListener('submit', async e => {
   await new Promise(r => setTimeout(r, 900));
 
   // Authenticate
-  const user = USERS.find(u =>
+  const user = getUsers().find(u =>
     u.email.toLowerCase() === email.toLowerCase() &&
     u.password === password &&
     u.role === activeRole
